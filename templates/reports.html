@@ -1,0 +1,33 @@
+{% extends "patient_base.html" %}
+{% block page %}
+<h1 class="h2">Lab reports</h1>
+<form method="post" enctype="multipart/form-data" class="row g-3 mb-4">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-sm-6"><label class="form-label" for="title">Title</label><input class="form-control" id="title" name="title" maxlength="150" required></div>
+  <div class="col-sm-6"><label class="form-label" for="report_date">Report date</label><input class="form-control" id="report_date" name="report_date" type="date" required></div>
+  <div class="col-sm-6"><label class="form-label" for="category">Category</label><select class="form-select" id="category" name="category">
+    <option value="">Choose automatically</option>{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></div>
+  <div class="col-sm-6"><label class="form-label" for="file">PDF, PNG or JPG (up to 5 MB)</label><input class="form-control" id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg" required></div>
+  <div class="col-12"><button class="btn btn-main">Upload report</button></div>
+</form>
+<form class="row g-2 mb-3">
+  <div class="col-sm-6"><input class="form-control" name="q" value="{{ q }}" placeholder="Search title or words inside" aria-label="Search"></div>
+  <div class="col-sm-4"><select class="form-select" name="category" aria-label="Filter by category">
+    <option value="">All categories</option>{% for c in categories %}<option {% if c == chosen %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+  <div class="col-sm-2"><button class="btn btn-main w-100">Search</button></div>
+</form>
+<div class="table-responsive"><table class="table bg-white">
+  <tr><th>Date</th><th>Title</th><th>Category</th><th>Actions</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.report_date }}</td><td>{{ r.title }}
+      {% if r.extracted_text %}<details><summary>Text read from file</summary><small>{{ r.extracted_text[:1000] }}</small></details>{% endif %}</td>
+    <td>{{ r.category }}</td>
+    <td><a class="btn btn-sm btn-main mb-1" href="{{ url_for('reports.download', report_id=r.id) }}">Download</a>
+      <form method="post" action="{{ url_for('reports.delete', report_id=r.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+  {% else %}
+  <tr><td colspan="4">No reports found.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

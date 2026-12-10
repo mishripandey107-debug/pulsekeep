@@ -1,0 +1,24 @@
+{% extends "patient_base.html" %}
+{% block page %}
+<h1 class="h2">Doctor access</h1>
+<form method="post" class="row g-2 mb-4">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-sm-8"><input class="form-control" name="email" type="email" placeholder="Doctor's email" aria-label="Doctor's email" required></div>
+  <div class="col-sm-4"><button class="btn btn-main w-100">Give access</button></div>
+</form>
+<div class="table-responsive"><table class="table bg-white">
+  <tr><th>Doctor</th><th>Specialization</th><th>Status</th><th></th></tr>
+  {% for d in doctors %}
+  <tr><td>{{ d.full_name }}<br><small>{{ d.email }}</small></td><td>{{ d.specialization }}</td><td>{{ d.status }}</td>
+    <td>{% if d.status == 'granted' %}<form method="post" action="{{ url_for('access.revoke', doctor_id=d.doctor_id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-sm btn-outline-danger">Remove access</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="4">No doctor has access yet.</td></tr>{% endfor %}
+</table></div>
+<h2>Activity log</h2>
+<div class="table-responsive"><table class="table bg-white">
+  <tr><th>When</th><th>Who</th><th>What</th></tr>
+  {% for l in logs %}<tr><td>{{ l.created_at }}</td><td>{{ l.full_name }}</td><td>{{ l.action }} {{ l.details }}</td></tr>
+  {% else %}<tr><td colspan="3">No activity yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

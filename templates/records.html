@@ -1,0 +1,27 @@
+{% extends "patient_base.html" %}
+{% block page %}
+<h1 class="h2">{{ section.title }}</h1>
+<form method="post" class="row g-3 mb-4">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for name, label, kind, need in section.fields %}
+  <div class="col-sm-6"><label class="form-label" for="{{ name }}">{{ label }}</label>
+    {% if kind == 'select' %}
+    <select class="form-select" id="{{ name }}" name="{{ name }}"><option>mild</option><option>moderate</option><option>severe</option></select>
+    {% else %}
+    <input class="form-control" id="{{ name }}" name="{{ name }}" type="{{ kind }}" {% if need %}required{% endif %}>
+    {% endif %}</div>
+  {% endfor %}
+  <div class="col-12"><button class="btn btn-main">Add</button></div>
+</form>
+<div class="table-responsive"><table class="table bg-white">
+  <tr>{% for f in section.fields %}<th>{{ f[1] }}</th>{% endfor %}<th></th></tr>
+  {% for row in rows %}
+  <tr>{% for f in section.fields %}<td>{{ row[f[0]] or '-' }}</td>{% endfor %}
+    <td><form method="post" action="{{ url_for('patient.delete', key=key, record_id=row.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+  {% else %}
+  <tr><td colspan="5">Nothing here yet. Add your first one above.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

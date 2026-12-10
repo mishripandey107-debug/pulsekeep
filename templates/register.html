@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Register - PulseKeep{% endblock %}
+{% block content %}
+<main class="container py-5 form-box">
+  <h1 class="h2">Create your account</h1>
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="form-label" for="role">I am a</label>
+    <select class="form-select mb-3" id="role" name="role">
+      <option value="patient">Patient</option>
+      <option value="doctor">Doctor</option>
+    </select>
+    <label class="form-label" for="full_name">Full name</label>
+    <input class="form-control mb-3" id="full_name" name="full_name" maxlength="100" required>
+    <label class="form-label" for="email">Email</label>
+    <input class="form-control mb-3" id="email" name="email" type="email" maxlength="150" required>
+    <label class="form-label" for="password">Password (at least 8 characters)</label>
+    <input class="form-control mb-3" id="password" name="password" type="password" minlength="8" required>
+    <fieldset id="doctor-fields" class="d-none" disabled>
+      <label class="form-label" for="specialization">Specialization</label>
+      <input class="form-control mb-3" id="specialization" name="specialization" maxlength="100" required>
+      <label class="form-label" for="license_number">License number</label>
+      <input class="form-control mb-3" id="license_number" name="license_number" maxlength="50" required>
+      <label class="form-label" for="hospital">Hospital or clinic</label>
+      <input class="form-control mb-3" id="hospital" name="hospital" maxlength="150">
+    </fieldset>
+    <button class="btn btn-main w-100">Register</button>
+  </form>
+  <p class="mt-3">Already registered? <a href="{{ url_for('auth.login') }}">Login</a></p>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="container py-4">
+  <h1 class="h2">Hello, {{ session.name }}</h1>
+  <form class="row g-2 mb-4">
+    <div class="col-sm-8"><input class="form-control" name="code" placeholder="Patient ID" aria-label="Patient ID" required></div>
+    <div class="col-sm-4"><button class="btn btn-main w-100">Open record</button></div>
+  </form>
+  <h2>Patients who gave you access</h2>
+  <div class="list-group">
+    {% for p in patients %}<a class="list-group-item list-group-item-action" href="{{ url_for('doctor.view', patient_id=p.id) }}">{{ p.full_name }} ({{ p.patient_code }})</a>
+    {% else %}<span class="list-group-item">None yet.</span>{% endfor %}
+  </div>
+</main>
+{% endblock %}

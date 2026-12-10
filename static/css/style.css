@@ -1,0 +1,29 @@
+:root { --ink: #1e1b4b; --violet: #5b3df5; --aqua: #14d9c4; --coral: #ff6b6b; }
+body { font-family: "Figtree", sans-serif; color: var(--ink); min-height: 100vh;
+  background: linear-gradient(160deg, #f1edff 0%, #f6fbff 45%, #e3fbf6 100%) fixed; }
+.topbar { background: linear-gradient(100deg, #1e1b4b, #5b3df5); padding: .9rem 0; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -.02em; }
+h1.h2 { margin-bottom: 1.25rem; }
+h2 { font-size: 1.25rem; font-weight: 800; }
+.btn { border-radius: 999px; font-weight: 600; }
+.btn-main { background: var(--violet); color: #fff; padding-inline: 1.6rem; }
+.btn-main:hover, .btn-main:focus-visible { background: #4327d9; color: #fff; }
+.record { background: linear-gradient(135deg, #5b3df5, #1e1b4b 70%); color: #fff;
+  border-radius: 24px; padding: 2rem; border-bottom: 8px solid var(--aqua);
+  box-shadow: 0 20px 40px rgba(91, 61, 245, .28); }
+.record-id { font-size: 2.2rem; font-weight: 800; letter-spacing: .06em; color: var(--aqua); }
+.features > div > h2 { border-left: 6px solid var(--violet); padding-left: .75rem; }
+.features > div:nth-child(2) > h2 { border-color: var(--aqua); }
+.features > div:nth-child(3) > h2 { border-color: var(--coral); }
+.features > div:nth-child(4) > h2 { border-color: #ffb020; }
+.form-box { max-width: 460px; background: #fff; border-radius: 24px; margin-top: 2rem;
+  padding-inline: 2rem; box-shadow: 0 20px 45px rgba(30, 27, 75, .12); }
+.form-control, .form-select { border-radius: 12px; border-color: #d9d4f5; padding: .65rem .9rem; }
+.list-group { background: #fff; border-radius: 18px; padding: .6rem; box-shadow: 0 10px 28px rgba(30, 27, 75, .08); }
+.list-group-item { border: 0; border-radius: 12px !important; font-weight: 600; }
+.list-group-item-action:hover, .list-group-item-action:focus-visible { background: var(--violet); color: #fff; }
+.card { border: 0; border-radius: 18px; color: #fff; background: var(--violet); }
+.col-sm-4:nth-child(2) .card { background: #c93654; }
+.col-sm-4:nth-child(3) .card { background: #0b7f73; }
+.table { border-radius: 16px; overflow: hidden; }
+.table th { background: var(--ink); color: #fff; }

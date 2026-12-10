@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="container py-4">
+  <a href="{{ url_for('doctor.home') }}">Back to dashboard</a> <a class="btn btn-main float-end" href="{{ url_for('care.index', patient_id=info.user_id) }}">Prescriptions, notes and graphs</a>
+  <h1 class="h2">{{ info.full_name }} ({{ info.patient_code }})</h1>
+  <p>Born: {{ info.date_of_birth or '-' }}, Gender: {{ info.gender or '-' }}, Blood group: {{ info.blood_group or '-' }},
+     Height: {{ info.height_cm or '-' }} cm, Weight: {{ info.weight_kg or '-' }} kg, Phone: {{ info.phone or '-' }}</p>
+  {% for key, s in sections.items() %}
+  <h2>{{ s.title }}</h2>
+  <div class="table-responsive"><table class="table bg-white">
+    <tr>{% for f in s.fields %}<th>{{ f[1] }}</th>{% endfor %}</tr>
+    {% for row in records[key] %}<tr>{% for f in s.fields %}<td>{{ row[f[0]] or '-' }}</td>{% endfor %}</tr>
+    {% else %}<tr><td colspan="4">None recorded.</td></tr>{% endfor %}
+  </table></div>
+  {% endfor %}
+  <h2>Lab reports</h2>
+  <ul class="list-group">
+    {% for r in reports %}<li class="list-group-item">{{ r.report_date }}: {{ r.title }} ({{ r.category }})
+      <a href="{{ url_for('doctor.download', patient_id=info.user_id, report_id=r.id) }}">Download</a></li>
+    {% else %}<li class="list-group-item">No reports.</li>{% endfor %}
+  </ul>
+</main>
+{% endblock %}

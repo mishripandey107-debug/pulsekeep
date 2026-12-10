@@ -1,0 +1,12 @@
+{% extends "patient_base.html" %}
+{% block page %}
+<h1 class="h2">My personal and medical profile</h1>
+<form method="post" class="row g-3">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for name, label, kind in fields %}
+  <div class="col-sm-6"><label class="form-label" for="{{ name }}">{{ label }}</label>
+    <input class="form-control" id="{{ name }}" name="{{ name }}" type="{{ kind }}" step="any" value="{{ row[name] or '' }}"></div>
+  {% endfor %}
+  <div class="col-12"><button class="btn btn-main">Save profile</button></div>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "patient_base.html" %}
+{% block page %}
+<h1 class="h2">Hello, {{ session.name }}</h1>
+<div class="record mb-4"><p class="mb-1">Your Patient ID</p><p class="record-id mb-0">{{ code }}</p></div>
+<div class="row g-3">
+  {% for key, s in sections.items() %}
+  <div class="col-sm-4"><a class="card card-body text-decoration-none" href="{{ url_for('patient.records', key=key) }}">
+    <span class="h3">{{ counts[key] }}</span>{{ s.title }}</a></div>
+  {% endfor %}
+</div>
+{% endblock %}
