@@ -24,3 +24,19 @@ def home():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+
+@app.route("/health")
+def health():
+    import os
+    from utils.database import get_connection
+    names = ["SECRET_KEY", "MYSQL_HOST", "MYSQL_PORT", "MYSQL_USER", "MYSQL_PASSWORD",
+             "MYSQL_DATABASE", "MYSQL_SSL", "COOKIE_SECURE"]
+    lines = [f"{name}: {'found' if os.getenv(name) else 'MISSING'}" for name in names]
+    lines.append("VERCEL_ENV: " + os.getenv("VERCEL_ENV", "not on Vercel"))
+    try:
+        get_connection().close()
+        lines.append("DATABASE: connected")
+    except Exception as error:
+        lines.append(f"DATABASE: failed ({type(error).__name__} {getattr(error, 'errno', '')})")
+    return "<br>".join(lines)
