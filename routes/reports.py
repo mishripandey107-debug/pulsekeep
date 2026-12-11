@@ -1,4 +1,5 @@
 import os
+import tempfile
 import uuid
 from datetime import date
 
@@ -7,6 +8,7 @@ from flask import (Blueprint, abort, current_app, flash, redirect, render_templa
 from werkzeug.utils import secure_filename
 
 from models.medical_records import run
+from utils import storage
 from utils.ocr import KEYWORDS, categorise, extract_text
 
 reports = Blueprint("reports", __name__, url_prefix="/patient/reports")
@@ -21,9 +23,7 @@ def only_patients():
 
 
 def folder():
-    path = os.path.join(current_app.root_path, "uploads")
-    os.makedirs(path, exist_ok=True)
-    return path
+    return tempfile.gettempdir()
 
 
 def own_report(report_id):
@@ -67,6 +67,7 @@ def upload():
     path = os.path.join(folder(), stored)
     file.save(path)
     text = extract_text(path)
+    storage.put(stored, path)
     category = request.form.get("category")
     if category not in CATEGORIES:
         category = categorise(title + " " + text)
@@ -81,16 +82,13 @@ def upload():
 @reports.route("/<int:report_id>/download")
 def download(report_id):
     row = own_report(report_id)
-    return send_from_directory(folder(), row["stored_filename"], as_attachment=True,
-                               download_name=row["original_filename"])
+    return storage.send(row["stored_filename"], row["original_filename"])
 
 
 @reports.route("/<int:report_id>/delete", methods=["POST"])
 def delete(report_id):
     row = own_report(report_id)
     run("DELETE FROM lab_reports WHERE id = %s", (row["id"],))
-    path = os.path.join(folder(), row["stored_filename"])
-    if os.path.exists(path):
-        os.remove(path)
+    storage.remove(row["stored_filename"])
     flash("Report deleted.", "success")
     return redirect(url_for("reports.index"))

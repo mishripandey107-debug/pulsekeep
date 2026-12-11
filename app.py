@@ -11,7 +11,7 @@ from routes.reports import reports
 
 app = Flask(__name__)
 app.config.from_object(Config)
-app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
+app.config["MAX_CONTENT_LENGTH"] = 4 * 1024 * 1024
 CSRFProtect(app)
 for blueprint in (auth, access, care, doctor, patient, reports):
     app.register_blueprint(blueprint)

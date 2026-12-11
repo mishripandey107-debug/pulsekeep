@@ -8,6 +8,7 @@ from werkzeug.utils import secure_filename
 
 from models.access import has_access, log
 from models.medical_records import run
+from utils import storage
 from routes.reports import SIGNATURES, folder
 
 care = Blueprint("care", __name__, url_prefix="/care/<int:patient_id>")
@@ -62,6 +63,7 @@ def add(patient_id, kind):
                 stored = uuid.uuid4().hex + extension
                 original = secure_filename(file.filename)[:200] or stored
                 file.save(os.path.join(folder(), stored))
+                storage.put(stored, os.path.join(folder(), stored))
             run("INSERT INTO prescriptions (patient_id, doctor_id, medicine_name, dosage, instructions, "
                 "prescribed_on, stored_filename, original_filename) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
                 (patient_id, me, text("medicine", 150), text("dosage", 100), text("instructions", 2000),
@@ -90,8 +92,7 @@ def prescription_file(patient_id, item_id):
     if not found or not found[0]["stored_filename"]:
         abort(404)
     log(session["user_id"], patient_id, "Prescription downloaded")
-    return send_from_directory(folder(), found[0]["stored_filename"], as_attachment=True,
-                               download_name=found[0]["original_filename"])
+    return storage.send(found[0]["stored_filename"], found[0]["original_filename"])
 
 
 @care.route("/readings.json")

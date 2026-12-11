@@ -5,6 +5,7 @@ from flask import (Blueprint, abort, current_app, flash, redirect, render_templa
 
 from models.access import has_access, log
 from models.medical_records import SECTIONS, run
+from utils import storage
 
 doctor = Blueprint("doctor", __name__, url_prefix="/doctor")
 
@@ -53,5 +54,4 @@ def download(patient_id, report_id):
     if not rows:
         abort(404)
     log(session["user_id"], patient_id, "Report downloaded", rows[0]["title"])
-    return send_from_directory(os.path.join(current_app.root_path, "uploads"), rows[0]["stored_filename"],
-                               as_attachment=True, download_name=rows[0]["original_filename"])
+    return storage.send(rows[0]["stored_filename"], rows[0]["original_filename"])

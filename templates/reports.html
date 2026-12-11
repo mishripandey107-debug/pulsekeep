@@ -7,7 +7,7 @@
   <div class="col-sm-6"><label class="form-label" for="report_date">Report date</label><input class="form-control" id="report_date" name="report_date" type="date" required></div>
   <div class="col-sm-6"><label class="form-label" for="category">Category</label><select class="form-select" id="category" name="category">
     <option value="">Choose automatically</option>{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></div>
-  <div class="col-sm-6"><label class="form-label" for="file">PDF, PNG or JPG (up to 5 MB)</label><input class="form-control" id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg" required></div>
+  <div class="col-sm-6"><label class="form-label" for="file">PDF, PNG or JPG (up to 4 MB)</label><input class="form-control" id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg" required></div>
   <div class="col-12"><button class="btn btn-main">Upload report</button></div>
 </form>
 <form class="row g-2 mb-3">
